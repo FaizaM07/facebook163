@@ -1,75 +1,125 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import React from "react";
+import { ScrollView, StatusBar, View } from "react-native";
+import BottomNav from "../../components/fb/BottomNav";
+import Composer from "../../components/fb/Composer";
+import FBHeader from "../../components/fb/FBHeader";
+import PostCard from "../../components/fb/PostCard";
+import Stories from "../../components/fb/Stories";
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+    <View style={{ flex: 1, backgroundColor: "#fff" }}>
+      <StatusBar barStyle="dark-content" />
+      <FBHeader />
+
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: 90 }}
+        showsVerticalScrollIndicator={false}
+      >
+        <Composer />
+
+        <Stories />
+
+    
+        <PostCard
+          user={{
+            name: "Faiza Maliat",
+            avatar: "https://i.pravatar.cc/150?img=5",
+      
+            subtitle: "is at Islamic University of Technology (IUT)",
+          }}
+          time="1h"
+          privacy="Public"
+          text={`"দুই পাশে রঙের ফোয়ারা, মাঝখানে বিভাজন".\n\nGoruParty X IUT X The Sky.`}
+          images={[
+            "https://images.unsplash.com/photo-1501973801540-537f08ccae7b?q=80&w=1200&auto=format&fit=crop",
+          ]}
+          stats={{ likes: 520, comments: 84, shares: 12 }}
+          location="IUT"
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+
+        <PostCard
+          user={{
+            name: "Shahria Al Amin",
+            avatar: "https://i.pravatar.cc/150?img=12",
+            subtitle: "",
+          }}
+          time="3h"
+          privacy="Friends"
+          text="Tur with the team!"
+          images={[
+            "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1519682577862-22b62b24e493?q=80&w=1200&auto=format&fit=crop",
+          ]}
+          stats={{ likes: 233, comments: 41, shares: 5 }}
+        />
+
+   
+        <PostCard
+          user={{
+            name: "Sarah Hossain",
+            avatar: "https://i.pravatar.cc/150?img=47",
+            subtitle: "uploaded a video",
+          }}
+          time="5h"
+          privacy="Public"
+          text="Sunset vibes 🌅 #nature"
+          images={[
+            "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+          ]}
+          stats={{ likes: 812, comments: 102, shares: 45 }}
+        />
+
+       
+        <PostCard
+          user={{
+            name: "Mohsin Rahman",
+            avatar: "https://i.pravatar.cc/150?img=18",
+            subtitle: "is at Bali, Indonesia",
+          }}
+          time="8h"
+          privacy="Friends"
+          text="Best vacation ever! 🏝️"
+          images={[
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1200&auto=format&fit=crop",
+          ]}
+          stats={{ likes: 1420, comments: 205, shares: 88 }}
+          location="Bali"
+        />
+
+        <PostCard
+          user={{
+            name: "Nafis Akram  ",
+            avatar: "https://i.pravatar.cc/150?img=33",
+            subtitle: "",
+          }}
+          time="10h"
+          privacy="Public"
+          text="Grateful for everything I have ❤️ #blessed"
+          stats={{ likes: 312, comments: 56, shares: 12 }}
+        />
+
+      
+        <PostCard
+          user={{
+            name: "Nafisa Binte",
+            avatar: "https://i.pravatar.cc/150?img=44",
+            subtitle: "is feeling happy",
+          }}
+          time="12h"
+          privacy="Friends"
+          text="Had an amazing jam session today 🎶"
+          images={[
+            "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+          ]}
+          stats={{ likes: 654, comments: 73, shares: 20 }}
+        />
+      </ScrollView>
+
+      <BottomNav />
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});

@@ -20,24 +20,76 @@ export default function TabLayout() {
         tabBarBackground: TabBarBackground,
         tabBarStyle: Platform.select({
           ios: {
-            // Use a transparent background on iOS to show the blur effect
+          
             position: 'absolute',
           },
           default: {},
         }),
-      }}>
+      }}
+    >
+   
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="house.fill" color={color} />
+          ),
         }}
       />
+
+     
       <Tabs.Screen
-        name="explore"
+        name="Video"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Video',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="play.rectangle.fill" color={color} />
+          ),
+        }}
+      />
+
+  
+      <Tabs.Screen
+        name="Friends"
+        options={{
+          title: 'Friends',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="person.2.fill" color={color} />
+          ),
+        }}
+      />
+
+    
+      <Tabs.Screen
+        name="Marketplace"
+        options={{
+          title: 'Marketplace',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="bag.fill" color={color} />
+          ),
+        }}
+      />
+
+     
+      <Tabs.Screen
+        name="Notifications"
+        options={{
+          title: 'Notifications',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="bell.fill" color={color} />
+          ),
+        }}
+      />
+
+    
+      <Tabs.Screen
+        name="Menu"
+        options={{
+          title: 'Menu',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="line.3.horizontal" color={color} />
+          ),
         }}
       />
     </Tabs>
